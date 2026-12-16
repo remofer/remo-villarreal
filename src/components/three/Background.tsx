@@ -55,9 +55,9 @@ float random(vec2 p) {
 }
 
 const vec3 black = vec3(0.0);
-const vec3 color1 = vec3(0.89, 0.34, 0.11);
-const vec3 color2 = vec3(0.56, 0.64, 0.64);
-const vec3 color3 = vec3(0.16, 0.26, 0.47);
+const vec3 color1 = vec3(0.0, 0.78, 0.45);
+const vec3 color2 = vec3(0.0, 0.55, 0.65);
+const vec3 color3 = vec3(0.30, 0.15, 0.53);
 
 void main() {
   vec2 seed = v_uv * 1.5 * (u_mouse + 0.3 * (length(u_mouse) + 0.5));
