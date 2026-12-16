@@ -129,20 +129,18 @@ const styles = {
     width: 100%;
     height: 100%;
     margin: 0;
-    padding: 2px;
+    padding: 0;
     font-family: 'Courier New', monospace;
     font-size: 3.6px;
-    line-height: 3.8px;
+    line-height: 3.6px;
     letter-spacing: 0px;
     color: #00c873;
     background: #000;
     border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
     transition: opacity 0.6s ease;
     white-space: pre;
+    text-align: center;
   `,
 };
 
