@@ -47,9 +47,9 @@ export const TCanvas: VFC = () => {
         <div className={styles.mobileHero}>
           <Header />
           <div className={styles.mobileContent}>
-            <h1>Hey, I build stunning Shopify stores
-              <span>& frontend experiences</span>
-              <span>pixel by pixel</span>
+            <h1>Shopify developer for complex builds and migrations.
+              <span>I build custom themes, move stores to Shopify,</span>
+              <span>and connect the tools that keep them running.</span>
             </h1>
           </div>
         </div>
@@ -66,18 +66,16 @@ export const TCanvas: VFC = () => {
               <Suspense fallback={null}>
                 <TextPlane
                   text={[
-                    "Hey, I build stunning Shopify stores",
-                    "& frontend experiences",
-                    "pixel by pixel",
+                    "Shopify developer for complex",
+                    "builds and migrations.",
                   ]}
                   vertexShader={enVertexShader}
                   fragmentShader={enFragmentShader}
                 />
                 <TextPlane
                   text={[
-                    "Hola, creo tiendas Shopify impresionantes",
-                    "y experiencias frontend",
-                    "pixel a pixel.",
+                    "Custom themes, store migrations,",
+                    "and the integrations behind them.",
                   ]}
                   vertexShader={jpVertexShader}
                   fragmentShader={jpFragmentShader}

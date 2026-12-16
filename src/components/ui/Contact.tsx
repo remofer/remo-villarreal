@@ -3,24 +3,30 @@ import React from 'react';
 const ContactSection = () => {
   return (
     <section id="contact" style={styles.contactSection}>
-      <h2 style={styles.heading}>Get in Touch</h2>
+      <h2 style={styles.heading}>Have a store that needs work?</h2>
       <p style={styles.paragraph}>
-        I'm open to freelance work, collaborations, or full-time opportunities.
-        Feel free to reach out if you think I can help with your next project.
+        Whether you're planning a migration, building a custom theme, or stuck on an integration,
+        tell me what's going on. I'm available for select freelance projects.
       </p>
-      <p style={styles.paragraph}>
-        <a href="mailto:remofer98@gmail.com" style={styles.email}>remofer98@gmail.com</a>
-      </p>
-      <p style={styles.paragraph}>
+      <div style={styles.links}>
+        <a href="mailto:remofer98@gmail.com" style={styles.link}>remofer98@gmail.com</a>
         <a
           href="https://www.linkedin.com/in/remo-villarreal/"
           target="_blank"
           rel="noopener noreferrer"
-          style={styles.linkedIn}
+          style={styles.link}
         >
-          LinkedIn Profile
+          LinkedIn
         </a>
-      </p>
+        <a
+          href="https://github.com/remofer"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={styles.link}
+        >
+          GitHub
+        </a>
+      </div>
     </section>
   );
 };
@@ -30,7 +36,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     maxWidth: '1000px',
     margin: '0 auto',
     padding: '4rem 2rem',
-    textAlign: 'left' as const,
+    textAlign: 'left',
     fontFamily: "'Poppins', sans-serif",
     color: 'white',
   },
@@ -40,18 +46,21 @@ const styles: { [key: string]: React.CSSProperties } = {
     fontWeight: 600,
   },
   paragraph: {
+    fontSize: '1.1rem',
+    marginBottom: '1.5rem',
+    lineHeight: 1.7,
+    opacity: 0.85,
+  },
+  links: {
+    display: 'flex',
+    gap: '1.5rem',
+    flexWrap: 'wrap' as const,
+  },
+  link: {
+    color: '#66ccff',
+    textDecoration: 'none',
+    fontWeight: 500,
     fontSize: '1rem',
-    marginBottom: '1rem',
-  },
-  email: {
-    color: '#66ccff',
-    textDecoration: 'none',
-    fontWeight: 500,
-  },
-  linkedIn: {
-    color: '#66ccff',
-    textDecoration: 'none',
-    fontWeight: 500,
   },
 };
 

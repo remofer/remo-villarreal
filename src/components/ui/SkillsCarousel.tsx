@@ -4,14 +4,16 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
 const skills = [
-  { name: 'React', logo: 'react.png' },
-  { name: 'JavaScript', logo: 'javascript.png' },
-  { name: 'TailwindCSS', logo: 'tailwindcss.png' },
   { name: 'Shopify', logo: 'shopify.png' },
+  { name: 'Liquid', logo: 'liquid.png' },
+  { name: 'JavaScript', logo: 'javascript.png' },
+  { name: 'React', logo: 'react.png' },
   { name: 'Remix', logo: 'remix.png' },
+  { name: 'Node.js', logo: 'nodejs.png' },
+  { name: 'Python', logo: 'python.png' },
   { name: 'GraphQL', logo: 'graphql.webp' },
+  { name: 'TailwindCSS', logo: 'tailwindcss.png' },
   { name: 'Git', logo: 'git.png' },
-  { name: 'GitHub', logo: 'github.webp' },
 ];
 
 const scroll = keyframes`

@@ -3,7 +3,8 @@ import { css } from '@emotion/css';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SkillsCarousel from './SkillsCarousel';
-import CodeInActionSection from './CodeInActionSection';
+import WhatIDo from './WhatIDo';
+import SelectedWork from './SelectedWork';
 import ContactSection from './Contact';
 import Footer from './Footer';
 
@@ -11,9 +12,10 @@ export const AboutMe: React.VFC = () => {
   const [headingRef, headingInView] = useInView({ triggerOnce: false, threshold: 0.3 });
 
   const paragraphs = [
-    `I'm Remo Villarreal, a frontend developer focused on performance, clean architecture, and meaningful user experiences.`,
-    `I specialize in building high-conversion Shopify storefronts and custom web applications. My stack includes React, TypeScript, Remix, and Liquid — along with Shopify's ecosystem: Checkout UI Extensions, Admin API, Polaris, and custom theme development.`,
-    `Over the past couple of years I've gone deep into storefront performance optimization, SEO auditing, accessibility, and building full-stack Shopify apps from scratch. I work well independently and within teams, always looking for the simplest solution that gets the job done right.`,
+    `I'm Remo Villarreal, a Shopify developer based in Argentina. I work with a US agency across multiple client stores, with projects ranging from custom theme builds to full platform migrations.`,
+    `Much of my work happens where design, data, and operations meet. I write Liquid, JavaScript, and CSS for the storefront, and Node.js and Python scripts to clean and move the data behind it. I've migrated stores from WooCommerce and Square, including catalogs with more than 10,000 products, along with their customers and order history.`,
+    `I also work on what happens after launch: shipping rules, subscriptions, loyalty programs, fraud prevention, and the bugs nobody can explain. I like finding the real cause of a problem and leaving behind code the next developer can understand.`,
+    `I'm currently completing a degree in Systems Engineering. I work in English and Spanish.`,
   ];
 
   return (
@@ -42,10 +44,12 @@ export const AboutMe: React.VFC = () => {
         </div>
 
         <SkillsCarousel />
-        {/* <CodeInActionSection /> */}
-        <ContactSection />
-        <Footer/>
       </div>
+
+      <WhatIDo />
+      <SelectedWork />
+      <ContactSection />
+      <Footer />
     </>
   );
 };
@@ -95,10 +99,10 @@ const styles = {
     flex-wrap: wrap;
   `,
   textBlock: css`
-    max-width: 600px;
+    max-width: 700px;
   `,
   text: css`
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     line-height: 1.8;
     margin-bottom: 1.2rem;
     text-align: left;

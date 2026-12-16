@@ -23,8 +23,8 @@ const Footer = () => {
           <ul className="footer-navList" style={styles.navList}>
             <li><a href="#home" style={styles.link}>Home</a></li>
             <li><a href="#about-me" style={styles.link}>About</a></li>
+            <li><a href="#work" style={styles.link}>Work</a></li>
             <li><a href="#contact" style={styles.link}>Contact</a></li>
-            {/* <li><a href="#code-in-action" style={styles.link}>Code in Action</a></li> */}
           </ul>
         </div>
       </footer>

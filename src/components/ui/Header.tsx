@@ -52,8 +52,8 @@ const Header = () => {
     <>
       <a href="#home" style={styles.link} onClick={(e) => handleScroll(e, 'home')}>Home</a>
       <a href="#about-me" style={styles.link} onClick={(e) => handleScroll(e, 'about-me')}>About</a>
+      <a href="#work" style={styles.link} onClick={(e) => handleScroll(e, 'work')}>Work</a>
       <a href="#contact" style={styles.link} onClick={(e) => handleScroll(e, 'contact')}>Contact</a>
-      {/* <a href="#code-in-action" style={styles.link} onClick={(e) => handleScroll(e, 'code-in-action')}>Code in Action</a> */}
     </>
   );
 
