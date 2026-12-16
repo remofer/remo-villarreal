@@ -43,7 +43,7 @@ export class Drawer {
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `bold ${fontSize}px 'Source Serif 4'`;
+    ctx.font = `bold ${fontSize}px 'Poppins'`;
     ctx.fillStyle = '#ffffff';
 
     const totalHeight = this._texts.length * lineHeight;

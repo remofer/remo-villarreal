@@ -124,7 +124,7 @@ const styles = {
   `,
   mobileContent: css`
     h1 {
-      font-family: "Source Serif 4", Georgia, serif;
+      font-family: "Poppins", sans-serif;
       font-size: 1.8rem;
       margin: 0;
       line-height: 1.6;

@@ -34,7 +34,7 @@ const Footer = () => {
 
 const styles: { [key: string]: React.CSSProperties } = {
   footer: {
-    fontFamily: "'Source Serif 4', Georgia, serif",
+    fontFamily: "'Poppins', sans-serif",
     backgroundColor: 'rgba(0, 0, 0, 0.4)',
     backdropFilter: 'blur(10px)',
     WebkitBackdropFilter: 'blur(10px)',

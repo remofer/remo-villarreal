@@ -80,7 +80,7 @@ const styles = {
     margin: 0 auto;
     padding: 4rem 2rem;
     color: white;
-    font-family: 'Source Serif 4', Georgia, serif;
+    font-family: 'Poppins', sans-serif;
     position: relative;
     z-index: 2;
   `,
