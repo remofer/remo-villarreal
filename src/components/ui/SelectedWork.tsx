@@ -88,7 +88,7 @@ const styles = {
     margin: 0 auto;
     padding: 4rem 2rem;
     color: white;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
   `,
   heading: css`
     font-size: 2.5rem;

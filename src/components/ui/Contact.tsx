@@ -37,7 +37,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     margin: '0 auto',
     padding: '4rem 2rem',
     textAlign: 'left',
-    fontFamily: "'Poppins', sans-serif",
+    fontFamily: "'Space Grotesk', sans-serif",
     color: 'white',
   },
   heading: {
