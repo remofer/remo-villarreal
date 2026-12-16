@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/remo-villarreal/static/css/main.a96fe886.css",
-    "main.js": "/remo-villarreal/static/js/main.f9813e8a.js",
+    "main.js": "/remo-villarreal/static/js/main.ecd8d58d.js",
     "static/js/787.6521b79b.chunk.js": "/remo-villarreal/static/js/787.6521b79b.chunk.js",
     "index.html": "/remo-villarreal/index.html",
     "main.a96fe886.css.map": "/remo-villarreal/static/css/main.a96fe886.css.map",
-    "main.f9813e8a.js.map": "/remo-villarreal/static/js/main.f9813e8a.js.map",
+    "main.ecd8d58d.js.map": "/remo-villarreal/static/js/main.ecd8d58d.js.map",
     "787.6521b79b.chunk.js.map": "/remo-villarreal/static/js/787.6521b79b.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.a96fe886.css",
-    "static/js/main.f9813e8a.js"
+    "static/js/main.ecd8d58d.js"
   ]
 }
