@@ -15,7 +15,7 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
   src,
   alt,
   width = 350,
-  cols = 120,
+  cols = 150,
 }) => {
   const [ascii, setAscii] = useState<string>('');
   const [scale, setScale] = useState(1);
@@ -36,16 +36,36 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
       const ratio = img.height / img.width;
       const rows = Math.floor(cols * ratio * 0.55);
 
-      canvas.width = cols;
-      canvas.height = rows;
+      // Use a larger intermediate canvas for better quality sampling
+      const hiRes = 4;
+      canvas.width = cols * hiRes;
+      canvas.height = rows * hiRes;
 
       const ctx = canvas.getContext('2d')!;
-      ctx.filter = 'contrast(1.6) brightness(1.2) saturate(0)';
-      ctx.drawImage(img, 0, 0, cols, rows);
 
-      const imageData = ctx.getImageData(0, 0, cols, rows);
+      // Step 1: Draw desaturated with high contrast
+      ctx.filter = 'saturate(0) contrast(1.8) brightness(1.15)';
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      // Step 2: Sharpen by overlaying with hard-light blend
+      ctx.globalCompositeOperation = 'hard-light';
+      ctx.filter = 'saturate(0) contrast(2.0) brightness(1.0) blur(0px)';
+      ctx.globalAlpha = 0.3;
+      ctx.drawImage(canvas, 0, 0);
+      ctx.globalAlpha = 1.0;
+      ctx.globalCompositeOperation = 'source-over';
+
+      // Step 3: Downsample to target resolution
+      const downCanvas = document.createElement('canvas');
+      downCanvas.width = cols;
+      downCanvas.height = rows;
+      const downCtx = downCanvas.getContext('2d')!;
+      downCtx.drawImage(canvas, 0, 0, cols, rows);
+
+      const imageData = downCtx.getImageData(0, 0, cols, rows);
       const { data } = imageData;
 
+      // Normalize brightness
       let minB = 1, maxB = 0;
       for (let i = 0; i < data.length; i += 4) {
         const b = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
@@ -54,16 +74,40 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
       }
       const range = maxB - minB || 1;
 
+      // Apply unsharp mask: compare each pixel to its neighbors
+      const gray = new Float32Array(cols * rows);
+      for (let i = 0; i < cols * rows; i++) {
+        const idx = i * 4;
+        let b = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+        gray[i] = (b - minB) / range;
+      }
+
+      // Simple 3x3 sharpen kernel
+      const sharpened = new Float32Array(cols * rows);
+      const sharpenAmount = 0.4;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          if (x > 0 && x < cols - 1 && y > 0 && y < rows - 1) {
+            const neighbors =
+              gray[(y - 1) * cols + x] +
+              gray[(y + 1) * cols + x] +
+              gray[y * cols + (x - 1)] +
+              gray[y * cols + (x + 1)];
+            const blur = neighbors / 4;
+            const detail = gray[i] - blur;
+            sharpened[i] = Math.max(0, Math.min(1, gray[i] + detail * sharpenAmount));
+          } else {
+            sharpened[i] = gray[i];
+          }
+        }
+      }
+
       let result = '';
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
-          const idx = (y * cols + x) * 4;
-          const r = data[idx];
-          const g = data[idx + 1];
-          const b = data[idx + 2];
-          let brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-          brightness = (brightness - minB) / range;
-          brightness = Math.pow(brightness, 0.7);
+          // Gamma correction to bring out midtones (facial features)
+          let brightness = Math.pow(sharpened[y * cols + x], 0.65);
           const charIdx = Math.min(
             Math.floor(brightness * (ASCII_CHARS.length - 1)),
             ASCII_CHARS.length - 1
