@@ -88,7 +88,7 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
     const pH = pre.scrollHeight;
 
     if (pW > 0 && pH > 0) {
-      const s = Math.min(wW / pW, wH / pH);
+      const s = Math.max(wW / pW, wH / pH);
       setScale(s);
     }
   }, [ascii]);
