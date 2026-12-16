@@ -99,7 +99,8 @@ const styles = {
     flex-wrap: wrap;
   `,
   textBlock: css`
-    max-width: 700px;
+    max-width: 1000px;
+    width: 100%;
   `,
   text: css`
     font-size: 1.1rem;
