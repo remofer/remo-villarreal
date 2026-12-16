@@ -5,7 +5,7 @@ export class Drawer {
   public aspect: number;
 
   private _ctx: CanvasRenderingContext2D;
-  private readonly _margin = 130;
+  private _margin: number;
   private readonly _fontSize = 35;
 
   constructor(private _texts: string[]) {
@@ -21,6 +21,12 @@ export class Drawer {
     this._ctx = canvas.getContext('2d')!;
     this._ctx.scale(dpr, dpr);
 
+    // Calculate margin so text aligns with a 1000px centered container + 2rem padding
+    const vw = window.innerWidth;
+    const containerPadding = 32; // 2rem
+    const contentLeft = Math.max(containerPadding, (vw - 1000) / 2 + containerPadding);
+    this._margin = (contentLeft / vw) * 1024;
+
     this.aspect = canvas.width / canvas.height;
 
     this.texture = new THREE.CanvasTexture(canvas);
@@ -35,9 +41,9 @@ export class Drawer {
 	const { width, height } = ctx.canvas;
 	const margin = this._margin;
 	const fontSize = this._fontSize;
-  
+
 	ctx.clearRect(0, 0, width, height);
-  
+
 	ctx.textAlign = 'left';
 	ctx.textBaseline = 'top';
 	ctx.font = `bold ${fontSize}px 'Poppins'`;
@@ -47,5 +53,5 @@ export class Drawer {
   	ctx.fillText(line, margin, margin + i * (fontSize + 20));
 	});
   };
-  
+
 }
