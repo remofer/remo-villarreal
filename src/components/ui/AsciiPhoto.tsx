@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { css } from '@emotion/css';
 
-// Dense character ramp — dark to light (70 levels)
+// Dense character ramp — dark to light
 const ASCII_CHARS = ' .`^",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$';
 
 interface AsciiPhotoProps {
@@ -18,8 +18,11 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
   cols = 120,
 }) => {
   const [ascii, setAscii] = useState<string>('');
+  const [scale, setScale] = useState(1);
   const [isHovered, setIsHovered] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const preRef = useRef<HTMLPreElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const img = new Image();
@@ -43,7 +46,6 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
       const imageData = ctx.getImageData(0, 0, cols, rows);
       const { data } = imageData;
 
-      // Find min/max brightness for normalization
       let minB = 1, maxB = 0;
       for (let i = 0; i < data.length; i += 4) {
         const b = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
@@ -59,10 +61,8 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
           const r = data[idx];
           const g = data[idx + 1];
           const b = data[idx + 2];
-          // Normalize brightness to use full character range
           let brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
           brightness = (brightness - minB) / range;
-          // Apply gamma curve to bring out midtones (face detail)
           brightness = Math.pow(brightness, 0.7);
           const charIdx = Math.min(
             Math.floor(brightness * (ASCII_CHARS.length - 1)),
@@ -76,6 +76,28 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
       setAscii(result);
     };
   }, [src, cols]);
+
+  const calcScale = useCallback(() => {
+    const pre = preRef.current;
+    const wrapper = wrapperRef.current;
+    if (!pre || !wrapper || !ascii) return;
+
+    const wW = wrapper.clientWidth;
+    const wH = wrapper.clientHeight;
+    const pW = pre.scrollWidth;
+    const pH = pre.scrollHeight;
+
+    if (pW > 0 && pH > 0) {
+      const s = Math.min(wW / pW, wH / pH);
+      setScale(s);
+    }
+  }, [ascii]);
+
+  useEffect(() => {
+    calcScale();
+    window.addEventListener('resize', calcScale);
+    return () => window.removeEventListener('resize', calcScale);
+  }, [calcScale]);
 
   return (
     <div
@@ -93,12 +115,19 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
         style={{ opacity: isHovered ? 0 : 1 }}
       />
 
-      <pre
-        className={styles.ascii}
+      <div
+        ref={wrapperRef}
+        className={styles.asciiWrapper}
         style={{ opacity: isHovered ? 1 : 0 }}
       >
-        {ascii}
-      </pre>
+        <pre
+          ref={preRef}
+          className={styles.ascii}
+          style={{ transform: `scale(${scale})` }}
+        >
+          {ascii}
+        </pre>
+      </div>
     </div>
   );
 };
@@ -122,25 +151,30 @@ const styles = {
     top: 0;
     left: 0;
   `,
-  ascii: css`
+  asciiWrapper: css`
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    margin: 0;
-    padding: 0;
-    font-family: 'Courier New', monospace;
-    font-size: 3.6px;
-    line-height: 3.6px;
-    letter-spacing: 0px;
-    color: #00c873;
     background: #000;
     border-radius: 12px;
     overflow: hidden;
     transition: opacity 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  `,
+  ascii: css`
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    line-height: 10px;
+    letter-spacing: 0;
+    color: #00c873;
     white-space: pre;
-    text-align: center;
+    transform-origin: center center;
   `,
 };
 
