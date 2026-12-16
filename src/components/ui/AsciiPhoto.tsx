@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { css } from '@emotion/css';
 
-// Extended character ramp for finer detail — dark to light
-const ASCII_CHARS = ' `.-\':_,^=;><+!rc*/z?sLTv)J7(|Fi{C}fI31tlu[neoZ5Yxjya]2ESwqkP6h9d4VpOGbUAKXHm8RD#$Bg0MNWQ%&@';
+// Dense character ramp — dark to light (70 levels)
+const ASCII_CHARS = ' .`^",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$';
 
 interface AsciiPhotoProps {
   src: string;
@@ -15,7 +15,7 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
   src,
   alt,
   width = 350,
-  cols = 160,
+  cols = 120,
 }) => {
   const [ascii, setAscii] = useState<string>('');
   const [isHovered, setIsHovered] = useState(false);
@@ -31,19 +31,26 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
       if (!canvas) return;
 
       const ratio = img.height / img.width;
-      // Font chars are ~2x taller than wide, so compress rows
-      const rows = Math.floor(cols * ratio * 0.5);
+      const rows = Math.floor(cols * ratio * 0.55);
 
       canvas.width = cols;
       canvas.height = rows;
 
       const ctx = canvas.getContext('2d')!;
-      // Increase contrast for better ASCII detail
-      ctx.filter = 'contrast(1.3) brightness(1.1)';
+      ctx.filter = 'contrast(1.6) brightness(1.2) saturate(0)';
       ctx.drawImage(img, 0, 0, cols, rows);
 
       const imageData = ctx.getImageData(0, 0, cols, rows);
       const { data } = imageData;
+
+      // Find min/max brightness for normalization
+      let minB = 1, maxB = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const b = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+        if (b < minB) minB = b;
+        if (b > maxB) maxB = b;
+      }
+      const range = maxB - minB || 1;
 
       let result = '';
       for (let y = 0; y < rows; y++) {
@@ -52,14 +59,15 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
           const r = data[idx];
           const g = data[idx + 1];
           const b = data[idx + 2];
-          const a = data[idx + 3];
-          // Skip fully transparent pixels
-          if (a === 0) {
-            result += ' ';
-            continue;
-          }
-          const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-          const charIdx = Math.floor(brightness * (ASCII_CHARS.length - 1));
+          // Normalize brightness to use full character range
+          let brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          brightness = (brightness - minB) / range;
+          // Apply gamma curve to bring out midtones (face detail)
+          brightness = Math.pow(brightness, 0.7);
+          const charIdx = Math.min(
+            Math.floor(brightness * (ASCII_CHARS.length - 1)),
+            ASCII_CHARS.length - 1
+          );
           result += ASCII_CHARS[charIdx];
         }
         result += '\n';
@@ -121,13 +129,13 @@ const styles = {
     width: 100%;
     height: 100%;
     margin: 0;
-    padding: 4px;
+    padding: 2px;
     font-family: 'Courier New', monospace;
-    font-size: 2.8px;
-    line-height: 3.2px;
-    letter-spacing: 0.5px;
+    font-size: 3.6px;
+    line-height: 3.8px;
+    letter-spacing: 0px;
     color: #00c873;
-    background: rgba(0, 0, 0, 0.95);
+    background: #000;
     border-radius: 12px;
     display: flex;
     align-items: center;
