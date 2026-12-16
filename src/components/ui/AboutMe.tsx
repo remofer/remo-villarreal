@@ -75,7 +75,7 @@ const styles = {
     max-width: 1000px;
     margin: 0 auto;
     padding: 4rem 2rem;
-    color: black;
+    color: white;
     font-family: 'Poppins', sans-serif;
     position: relative;
     z-index: 2;

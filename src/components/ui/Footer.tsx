@@ -24,7 +24,7 @@ const Footer = () => {
             <li><a href="#home" style={styles.link}>Home</a></li>
             <li><a href="#about-me" style={styles.link}>About</a></li>
             <li><a href="#contact" style={styles.link}>Contact</a></li>
-            <li><a href="#code-in-action" style={styles.link}>Code in Action</a></li>
+            {/* <li><a href="#code-in-action" style={styles.link}>Code in Action</a></li> */}
           </ul>
         </div>
       </footer>
@@ -35,10 +35,11 @@ const Footer = () => {
 const styles: { [key: string]: React.CSSProperties } = {
   footer: {
     fontFamily: "'Poppins', sans-serif",
-    backgroundColor: '#f5f5f5',
+    backgroundColor: 'transparent',
     paddingTop: '2rem',
     borderRadius: '12px',
     paddingBottom: '3rem',
+    color: 'white',
   },
   wrapper: {
     maxWidth: '1200px',
@@ -54,7 +55,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     height: '1px',
     margin: '0 2rem',
     padding: '0 2rem',
-    backgroundColor: 'black',
+    backgroundColor: 'rgba(255, 255, 255, 0.3)',
     marginBottom: '1.5rem',
   },
   navList: {
@@ -65,7 +66,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     margin: 0,
   },
   link: {
-    color: 'black',
+    color: 'white',
     textDecoration: 'none',
     fontWeight: 500,
     fontSize: '1rem',

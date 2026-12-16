@@ -30,6 +30,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     padding: '4rem 2rem',
     textAlign: 'left',
     fontFamily: "'Poppins', sans-serif",
+    color: 'white',
   },
   heading: {
     fontSize: '2rem',
@@ -41,12 +42,12 @@ const styles: { [key: string]: React.CSSProperties } = {
     marginBottom: '1rem',
   },
   email: {
-    color: '#0077cc',
+    color: '#66ccff',
     textDecoration: 'none',
     fontWeight: 500,
   },
   linkedIn: {
-    color: '#0077cc',
+    color: '#66ccff',
     textDecoration: 'none',
     fontWeight: 500,
   },
