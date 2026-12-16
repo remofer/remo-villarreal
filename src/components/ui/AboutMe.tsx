@@ -42,7 +42,7 @@ export const AboutMe: React.VFC = () => {
         </div>
 
         <SkillsCarousel />
-        <CodeInActionSection />
+        {/* <CodeInActionSection /> */}
         <ContactSection />
         <Footer/>
       </div>
