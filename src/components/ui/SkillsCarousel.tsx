@@ -81,11 +81,11 @@ const styles = {
     height: 64px;
     width: 64px;
     object-fit: contain;
-    filter: grayscale(100%);
-    transition: filter 0.3s ease, transform 0.3s ease;  /* agregamos transition para transform */
+    filter: brightness(0) invert(1);
+    transition: filter 0.3s ease, transform 0.3s ease;
     &:hover {
-      filter: grayscale(0%);
-      transform: scale(1.1);  /* zoom suave */
+      filter: brightness(0) invert(1) drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
+      transform: scale(1.1);
     }
   `,
   skillName: css`
