@@ -12,8 +12,8 @@ export const AboutMe: React.VFC = () => {
 
   const paragraphs = [
     `I'm Remo Villarreal, a frontend developer focused on performance, clean architecture, and meaningful user experiences.`,
-    `I specialize in building high-conversion Shopify storefronts and custom web applications using React, TypeScript, and Tailwind CSS. I'm also experienced working with the Shopify ecosystem: Liquid, Polaris, and Storefront APIs.`,
-    `I'm self driven, detail oriented, and always exploring new tools and ideas to push my work further, whether independently or in collaboration with a team.`,
+    `I specialize in building high-conversion Shopify storefronts and custom web applications. My stack includes React, TypeScript, Remix, and Liquid — along with Shopify's ecosystem: Checkout UI Extensions, Admin API, Polaris, and custom theme development.`,
+    `Over the past couple of years I've gone deep into storefront performance optimization, SEO auditing, accessibility, and building full-stack Shopify apps from scratch. I work well independently and within teams, always looking for the simplest solution that gets the job done right.`,
   ];
 
   return (

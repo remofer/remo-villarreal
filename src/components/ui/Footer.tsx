@@ -42,7 +42,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     color: 'white',
   },
   wrapper: {
-    maxWidth: '1200px',
+    maxWidth: '1000px',
     margin: '0 auto',
     padding: '0 2rem',
   },

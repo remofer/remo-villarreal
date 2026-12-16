@@ -47,9 +47,10 @@ export const TCanvas: VFC = () => {
         <div className={styles.mobileHero}>
           <Header />
           <div className={styles.mobileContent}>
-            <h1>Hey, I build stunning Shopify stores</h1>
-            <h2>& frontend experiences</h2>
-            <h3>pixel by pixel</h3>
+            <h1>Hey, I build stunning Shopify stores
+              <span>& frontend experiences</span>
+              <span>pixel by pixel</span>
+            </h1>
           </div>
         </div>
       ) : (
@@ -124,21 +125,17 @@ const styles = {
     padding: 2rem;
   `,
   mobileContent: css`
-    h1,
-    h2,
-    h3 {
+    h1 {
       font-family: "Poppins", sans-serif;
-      margin: 0.5rem 0;
+      font-size: 1.8rem;
+      margin: 0;
+      line-height: 1.6;
     }
 
-    h1 {
-      font-size: 1.8rem;
-    }
-    h2 {
+    h1 span {
+      display: block;
       font-size: 1.4rem;
-    }
-    h3 {
-      font-size: 1.2rem;
+      font-weight: 400;
     }
   `,
   arrow: css`

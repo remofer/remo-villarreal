@@ -27,8 +27,10 @@ const ContactSection = () => {
 
 const styles: { [key: string]: React.CSSProperties } = {
   contactSection: {
+    maxWidth: '1000px',
+    margin: '0 auto',
     padding: '4rem 2rem',
-    textAlign: 'left',
+    textAlign: 'left' as const,
     fontFamily: "'Poppins', sans-serif",
     color: 'white',
   },
