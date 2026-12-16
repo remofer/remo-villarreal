@@ -3,6 +3,7 @@ import { css } from '@emotion/css';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SkillsCarousel from './SkillsCarousel';
+import AsciiPhoto from './AsciiPhoto';
 import WhatIDo from './WhatIDo';
 import SelectedWork from './SelectedWork';
 import ContactSection from './Contact';
@@ -36,6 +37,10 @@ export const AboutMe: React.VFC = () => {
         </motion.h2>
 
         <div className={styles.contentWrapper}>
+          <AsciiPhoto
+            src={process.env.PUBLIC_URL + '/assets/remo-profile.jpg'}
+            alt="Remo Villarreal, Shopify developer"
+          />
           <div className={styles.textBlock}>
             {paragraphs.map((text, i) => (
               <AnimatedParagraph key={i} text={text} delay={0.2 * (i + 1)} />
@@ -93,14 +98,19 @@ const styles = {
   contentWrapper: css`
     display: flex;
     flex-direction: row;
-    gap: 2rem;
-    align-items: center;
+    gap: 2.5rem;
+    align-items: flex-start;
     justify-content: center;
     flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: center;
+    }
   `,
   textBlock: css`
-    max-width: 1000px;
-    width: 100%;
+    flex: 1;
+    min-width: 0;
   `,
   text: css`
     font-size: 1.1rem;
