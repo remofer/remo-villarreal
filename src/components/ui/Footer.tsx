@@ -35,11 +35,14 @@ const Footer = () => {
 const styles: { [key: string]: React.CSSProperties } = {
   footer: {
     fontFamily: "'Poppins', sans-serif",
-    backgroundColor: 'transparent',
+    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    backdropFilter: 'blur(10px)',
+    WebkitBackdropFilter: 'blur(10px)',
     paddingTop: '2rem',
     borderRadius: '12px',
     paddingBottom: '3rem',
     color: 'white',
+    marginTop: '2rem',
   },
   wrapper: {
     maxWidth: '1000px',
