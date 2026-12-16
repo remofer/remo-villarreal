@@ -1,6 +1,6 @@
-import React, { Suspense, useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import {
   enFragmentShader,
   enVertexShader,
@@ -10,6 +10,17 @@ import {
 import { TextPlane } from "./TextPlane";
 import Header from "../ui/Header";
 import { css } from "@emotion/css";
+
+// Stops the render loop while the hero is off-screen, and restarts it on return.
+const PauseWhenHidden: React.FC<{ visible: boolean }> = ({ visible }) => {
+  const setFrameloop = useThree((state) => state.setFrameloop);
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    setFrameloop(visible ? "always" : "never");
+    if (visible) invalidate();
+  }, [visible, setFrameloop, invalidate]);
+  return null;
+};
 
 export const TCanvas: React.FC = () => {
   const camera = useMemo(
@@ -38,6 +49,16 @@ export const TCanvas: React.FC = () => {
   }, []);
 
   const dpr = useMemo(() => window.devicePixelRatio, []);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [isMobile]);
 
   return (
     <>
@@ -54,7 +75,7 @@ export const TCanvas: React.FC = () => {
       ) : (
         <>
           <Header />
-          <div className={styles.canvasWrapper}>
+          <div className={styles.canvasWrapper} ref={wrapperRef}>
             <Canvas
               camera={camera}
               dpr={dpr}
@@ -64,6 +85,7 @@ export const TCanvas: React.FC = () => {
                 gl.domElement.style.touchAction = 'auto';
               }}
             >
+              <PauseWhenHidden visible={heroVisible} />
               <Suspense fallback={null}>
                 <TextPlane
                   text={[

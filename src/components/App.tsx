@@ -14,19 +14,21 @@ export const App: React.FC = () => {
     () => new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10),
     []
   );
-  const dpr = useMemo(() => window.devicePixelRatio, []);
+  // The background is a soft noise gradient: 1x looks identical and is ~4x
+  // cheaper on retina. The lens only needs a little extra sharpness.
+  const lenseDpr = useMemo(() => Math.min(window.devicePixelRatio, 1.5), []);
 
   return (
     <div className={styles.container}>
       <div className={styles.fixedBackground}>
-        <Canvas camera={camera} dpr={dpr}>
+        <Canvas camera={camera} dpr={1}>
           <Suspense fallback={null}>
             <Background />
           </Suspense>
         </Canvas>
       </div>
       <div className={styles.fixedLense}>
-        <Canvas camera={camera} dpr={dpr} gl={{ alpha: true }}>
+        <Canvas camera={camera} dpr={lenseDpr} gl={{ alpha: true }}>
           <Suspense fallback={null}>
             <Lense />
           </Suspense>
@@ -44,7 +46,9 @@ export const App: React.FC = () => {
 const styles = {
   container: css`
     width: 100%;
-    overflow-x: hidden;
+    /* clip (not hidden): hidden turns this div into a nested scroll container
+       (overflow-y computes to auto), which swallows the first wheel gesture. */
+    overflow-x: clip;
     position: relative;
   `,
   fixedBackground: css`

@@ -7,14 +7,32 @@ import { useGlobalMouse } from '../../hooks/useGlobalMouse';
 
 export const Background: React.FC = () => {
 	const globalMouse = useGlobalMouse();
-	const scrollY = useRef(0);
+	const scrollTarget = useRef(0);
 
+	// Compute scroll progress on scroll/resize only. Reading scrollHeight inside
+	// useFrame forces a layout every frame and makes wheel scrolling stutter.
 	useEffect(() => {
-		const handleScroll = () => {
-			scrollY.current = window.scrollY;
+		let maxScroll = 0;
+		const measure = () => {
+			maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 		};
+		const handleScroll = () => {
+			scrollTarget.current = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+		};
+		const handleResize = () => {
+			measure();
+			handleScroll();
+		};
+		handleResize();
+		const ro = new ResizeObserver(handleResize);
+		ro.observe(document.body);
 		window.addEventListener('scroll', handleScroll, { passive: true });
-		return () => window.removeEventListener('scroll', handleScroll);
+		window.addEventListener('resize', handleResize);
+		return () => {
+			ro.disconnect();
+			window.removeEventListener('scroll', handleScroll);
+			window.removeEventListener('resize', handleResize);
+		};
 	}, []);
 
 	const shader = useMemo<THREE.Shader>(() => ({
@@ -28,7 +46,6 @@ export const Background: React.FC = () => {
 	}), []);
 
 	const target = useRef(new THREE.Vector2());
-	const scrollTarget = useRef(0);
 
 	useFrame(() => {
 		shader.uniforms.u_time.value += 0.005
@@ -36,8 +53,6 @@ export const Background: React.FC = () => {
 		target.current.set((m.x + 1) * 0.5, (m.y + 1) * 0.5)
 		shader.uniforms.u_mouse.value.lerp(target.current, 0.2)
 
-		const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
-		scrollTarget.current = pageHeight > 0 ? scrollY.current / pageHeight : 0;
 		shader.uniforms.u_scroll.value += (scrollTarget.current - shader.uniforms.u_scroll.value) * 0.1;
 	})
 
