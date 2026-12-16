@@ -80,7 +80,7 @@ const styles = {
     margin: 0 auto;
     padding: 4rem 2rem;
     color: white;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Source Serif 4', Georgia, serif;
   `,
   heading: css`
     font-size: 2.5rem;

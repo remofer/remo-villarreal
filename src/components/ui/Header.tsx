@@ -107,7 +107,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     top: 0,
     zIndex: 12,
     color: 'white',
-    fontFamily: "'Space Grotesk', sans-serif",
+    fontFamily: "'Source Serif 4', Georgia, serif",
   },
   logo: {
     fontWeight: 'bold',

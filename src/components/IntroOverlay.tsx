@@ -45,7 +45,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 9999,
-    fontFamily: "'Space Grotesk', sans-serif",
+    fontFamily: "'Source Serif 4', Georgia, serif",
     overflow: 'hidden',
   },
   text: {
