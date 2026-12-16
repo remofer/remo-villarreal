@@ -1,20 +1,22 @@
-import { useRef, VFC } from 'react';
+import React, { useRef } from 'react';
 import * as THREE from 'three';
 import { Circle, useTexture } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useGlobalMouse } from '../../hooks/useGlobalMouse';
 
-export const Lense: VFC = () => {
+export const Lense: React.FC = () => {
 	const ref = useRef<THREE.Mesh>(null)
 	const texture = useTexture(process.env.PUBLIC_URL + '/assets/textures/lense.png')
 	const { aspect } = useThree(({ viewport }) => viewport)
 	const globalMouse = useGlobalMouse()
 
-	const target = new THREE.Vector3()
+	const target = useRef(new THREE.Vector3());
 	useFrame(() => {
 		const m = globalMouse.current
-		target.set(m.x, m.y, 0.01)
-		ref.current!.position.lerp(target, 0.1)
+		target.current.set(m.x, m.y, 0.01)
+		if (ref.current) {
+			ref.current.position.lerp(target.current, 0.1)
+		}
 	})
 
 	return (

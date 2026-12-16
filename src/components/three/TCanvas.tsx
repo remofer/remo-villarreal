@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useState, VFC } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import {
@@ -11,14 +11,10 @@ import { TextPlane } from "./TextPlane";
 import Header from "../ui/Header";
 import { css } from "@emotion/css";
 
-export const TCanvas: VFC = () => {
-  const OrthographicCamera = new THREE.OrthographicCamera(
-    -1,
-    1,
-    1,
-    -1,
-    -10,
-    10
+export const TCanvas: React.FC = () => {
+  const camera = useMemo(
+    () => new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10),
+    []
   );
 
   const scrollToAbout = () => {
@@ -32,7 +28,7 @@ export const TCanvas: VFC = () => {
 
   useEffect(() => {
     const checkViewport = () => {
-      setIsMobile(window.innerWidth <= 1024);
+      setIsMobile(window.innerWidth <= 768);
     };
 
     checkViewport();
@@ -40,6 +36,8 @@ export const TCanvas: VFC = () => {
 
     return () => window.removeEventListener("resize", checkViewport);
   }, []);
+
+  const dpr = useMemo(() => window.devicePixelRatio, []);
 
   return (
     <>
@@ -58,10 +56,13 @@ export const TCanvas: VFC = () => {
           <Header />
           <div className={styles.canvasWrapper}>
             <Canvas
-              camera={OrthographicCamera}
-              dpr={window.devicePixelRatio}
+              camera={camera}
+              dpr={dpr}
               gl={{ alpha: true }}
-              style={{ width: "100vw", height: "100vh", background: "transparent" }}
+              style={{ width: "100%", height: "100vh", background: "transparent" }}
+              onCreated={({ gl }) => {
+                gl.domElement.style.touchAction = 'auto';
+              }}
             >
               <Suspense fallback={null}>
                 <TextPlane
@@ -83,7 +84,14 @@ export const TCanvas: VFC = () => {
               </Suspense>
             </Canvas>
 
-            <div className={styles.arrow} onClick={scrollToAbout}>
+            <div
+              className={styles.arrow}
+              onClick={scrollToAbout}
+              role="button"
+              tabIndex={0}
+              aria-label="Scroll to about section"
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') scrollToAbout(); }}
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="56"
@@ -93,7 +101,7 @@ export const TCanvas: VFC = () => {
               >
                 <path
                   d="M27.3826 1.05078L14.2643 14.1734L1.15039 1.05078"
-                  stroke="#ffff"
+                  stroke="#ffffff"
                   strokeMiterlimit="10"
                 />
               </svg>

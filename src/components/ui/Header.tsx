@@ -1,15 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 const Header = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
-  const handleResize = () => {
-    setIsMobile(window.innerWidth <= 1024);
-  };
-
   useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -24,29 +23,26 @@ const Header = () => {
   }, [menuOpen]);
 
   useEffect(() => {
+    if (!menuOpen) return;
+
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setMenuOpen(false);
       }
     };
 
-    if (menuOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [menuOpen]);
 
-  const handleScroll = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleScroll = useCallback((event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
     const section = document.getElementById(id);
     if (section) {
       section.scrollIntoView({ behavior: 'smooth' });
       setMenuOpen(false);
     }
-  };
+  }, []);
 
   const navLinks = (
     <>
@@ -62,28 +58,36 @@ const Header = () => {
       <div style={styles.logo}>Remo Villarreal</div>
 
       {!isMobile ? (
-        <nav style={styles.navList}>{navLinks}</nav>
+        <nav aria-label="Main navigation" style={styles.navList}>{navLinks}</nav>
       ) : (
         <>
-          <button onClick={() => setMenuOpen(!menuOpen)} style={styles.hamburger}>
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            style={styles.hamburger}
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+          >
             ☰
           </button>
           {menuOpen && (
             <div
               ref={menuRef}
+              role="dialog"
+              aria-label="Navigation menu"
               style={{
                 ...styles.mobileMenu,
-                transform: menuOpen ? 'translateX(0)' : 'translateX(100%)',
+                transform: 'translateX(0)',
                 transition: 'transform 0.3s ease-in-out',
               }}
             >
               <button
                 onClick={() => setMenuOpen(false)}
                 style={styles.closeButton}
+                aria-label="Close navigation menu"
               >
                 ✕
               </button>
-              <div style={styles.mobileLinks}>{navLinks}</div>
+              <nav aria-label="Main navigation" style={styles.mobileLinks}>{navLinks}</nav>
             </div>
           )}
         </>
@@ -92,7 +96,7 @@ const Header = () => {
   );
 };
 
-const styles: { [key: string]: React.CSSProperties } = {
+const styles: Record<string, React.CSSProperties> = {
   header: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -108,6 +112,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     zIndex: 12,
     color: 'white',
     fontFamily: "'Poppins', sans-serif",
+    boxSizing: 'border-box',
   },
   logo: {
     fontWeight: 'bold',
@@ -139,7 +144,8 @@ const styles: { [key: string]: React.CSSProperties } = {
     top: 0,
     right: 0,
     height: '100vh',
-    width: '60%',
+    width: '75%',
+    maxWidth: '300px',
     backgroundColor: 'rgba(0, 0, 0, 0.4)',
     backdropFilter: 'blur(10px)',
     WebkitBackdropFilter: 'blur(10px)',

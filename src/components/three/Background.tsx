@@ -1,28 +1,44 @@
-import { VFC } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Plane } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { cnoise21 } from '../../modules/glsl/noise';
 import { useGlobalMouse } from '../../hooks/useGlobalMouse';
 
-export const Background: VFC = () => {
+export const Background: React.FC = () => {
 	const globalMouse = useGlobalMouse();
+	const scrollY = useRef(0);
 
-	const shader: THREE.Shader = {
+	useEffect(() => {
+		const handleScroll = () => {
+			scrollY.current = window.scrollY;
+		};
+		window.addEventListener('scroll', handleScroll, { passive: true });
+		return () => window.removeEventListener('scroll', handleScroll);
+	}, []);
+
+	const shader = useMemo<THREE.Shader>(() => ({
 		uniforms: {
 			u_time: { value: 0 },
-			u_mouse: { value: new THREE.Vector2() }
+			u_mouse: { value: new THREE.Vector2() },
+			u_scroll: { value: 0 }
 		},
 		vertexShader,
 		fragmentShader
-	}
+	}), []);
 
-	const target = new THREE.Vector2()
+	const target = useRef(new THREE.Vector2());
+	const scrollTarget = useRef(0);
+
 	useFrame(() => {
 		shader.uniforms.u_time.value += 0.005
 		const m = globalMouse.current
-		target.set((m.x + 1) * 0.5, (m.y + 1) * 0.5)
-		shader.uniforms.u_mouse.value.lerp(target, 0.2)
+		target.current.set((m.x + 1) * 0.5, (m.y + 1) * 0.5)
+		shader.uniforms.u_mouse.value.lerp(target.current, 0.2)
+
+		const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+		scrollTarget.current = pageHeight > 0 ? scrollY.current / pageHeight : 0;
+		shader.uniforms.u_scroll.value += (scrollTarget.current - shader.uniforms.u_scroll.value) * 0.1;
 	})
 
 	return (
@@ -44,6 +60,7 @@ void main() {
 const fragmentShader = `
 uniform float u_time;
 uniform vec2 u_mouse;
+uniform float u_scroll;
 varying vec2 v_uv;
 
 ${cnoise21}
@@ -64,7 +81,9 @@ const vec3 color2 = vec3(0.0, 0.55, 0.65);
 const vec3 color3 = vec3(0.30, 0.15, 0.53);
 
 void main() {
-  vec2 seed = v_uv * 1.5 * (u_mouse + 0.3 * (length(u_mouse) + 0.5));
+  vec2 uv = v_uv + vec2(0.0, u_scroll * 0.8);
+
+  vec2 seed = uv * 1.5 * (u_mouse + 0.3 * (length(u_mouse) + 0.5));
   float n = cnoise21(seed) + length(u_mouse) * 0.9;
 
   float ml = pow(length(u_mouse), 2.5) * 0.15;
@@ -80,7 +99,7 @@ void main() {
   float n4 = smoothstep(0.3 + ml, 0.3 + ml + 0.2, n);
   color = mix(color, black, n4);
 
-  vec2 uvrandom = v_uv;
+  vec2 uvrandom = uv;
   uvrandom.y *= random(vec2(uvrandom.y, 0.4));
   color.rgb += random(uvrandom) * 0.05;
 

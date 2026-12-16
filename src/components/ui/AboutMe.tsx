@@ -9,8 +9,8 @@ import SelectedWork from './SelectedWork';
 import ContactSection from './Contact';
 import Footer from './Footer';
 
-export const AboutMe: React.VFC = () => {
-  const [headingRef, headingInView] = useInView({ triggerOnce: false, threshold: 0.3 });
+export const AboutMe: React.FC = () => {
+  const [headingRef, headingInView] = useInView({ triggerOnce: true, threshold: 0.3 });
 
   const paragraphs = [
     `I'm Remo Villarreal, a Shopify developer based in Argentina. I work with a US agency across multiple client stores, with projects ranging from custom theme builds to full platform migrations.`,
@@ -60,7 +60,7 @@ export const AboutMe: React.VFC = () => {
 };
 
 const AnimatedParagraph: React.FC<{ text: string; delay?: number }> = ({ text, delay = 0 }) => {
-  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0.3 });
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
 
   return (
     <motion.p
@@ -83,7 +83,7 @@ const styles = {
   container: css`
     max-width: 1000px;
     margin: 0 auto;
-    padding: 4rem 2rem;
+    padding: 2rem 2rem;
     color: white;
     font-family: 'Poppins', sans-serif;
     position: relative;

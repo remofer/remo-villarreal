@@ -1,4 +1,4 @@
-import { VFC } from 'react';
+import React, { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Plane } from '@react-three/drei';
 import { ThreeEvent, useFrame, useThree } from '@react-three/fiber';
@@ -10,15 +10,18 @@ type TextPlaneProps = {
 	fragmentShader: string
 }
 
-export const TextPlane: VFC<TextPlaneProps> = props => {
+export const TextPlane: React.FC<TextPlaneProps> = props => {
 	const { text, vertexShader, fragmentShader } = props
 
-	const drawer = new Drawer(text);
-	drawer.draw()
+	const drawer = useMemo(() => {
+		const d = new Drawer(text);
+		d.draw();
+		return d;
+	}, [text]);
 
 	const { aspect } = useThree(({ viewport }) => viewport)
 
-	const shader: THREE.Shader = {
+	const shader = useMemo<THREE.Shader>(() => ({
 		uniforms: {
 			u_texture: { value: drawer.texture },
 			u_mouse: { value: new THREE.Vector2() },
@@ -27,15 +30,15 @@ export const TextPlane: VFC<TextPlaneProps> = props => {
 		},
 		vertexShader,
 		fragmentShader
-	}
+	}), [drawer, vertexShader, fragmentShader]);
 
-	const target = new THREE.Vector2()
+	const target = useRef(new THREE.Vector2());
 	useFrame(() => {
-		shader.uniforms.u_mouse.value.lerp(target, 0.1)
+		shader.uniforms.u_mouse.value.lerp(target.current, 0.1)
 	})
 
 	const handlePointerMove = (e: ThreeEvent<PointerEvent>) => {
-		target.copy(e.uv!)
+		target.current.copy(e.uv!)
 	}
 
 	const handlePointerEnter = (e: ThreeEvent<PointerEvent>) => {
@@ -47,8 +50,6 @@ export const TextPlane: VFC<TextPlaneProps> = props => {
 		shader.uniforms.u_enable.value = false
 	}
 
-	// Fill the orthographic camera view (which goes from -1 to 1 = 2 units)
-	// Scale X by 1/aspect to correct for viewport aspect ratio
 	const planeW = 2;
 	const planeH = planeW / drawer.aspect;
 

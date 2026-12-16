@@ -27,7 +27,7 @@ const services = [
 ];
 
 const ServiceCard: React.FC<{ service: typeof services[0]; index: number }> = ({ service, index }) => {
-  const [ref, inView] = useInView({ triggerOnce: false, threshold: 0.3 });
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
 
   return (
     <motion.div
@@ -48,7 +48,7 @@ const ServiceCard: React.FC<{ service: typeof services[0]; index: number }> = ({
 };
 
 const WhatIDo: React.FC = () => {
-  const [headingRef, headingInView] = useInView({ triggerOnce: false, threshold: 0.3 });
+  const [headingRef, headingInView] = useInView({ triggerOnce: true, threshold: 0.3 });
 
   return (
     <section className={styles.section}>
@@ -78,7 +78,7 @@ const styles = {
   section: css`
     max-width: 1000px;
     margin: 0 auto;
-    padding: 4rem 2rem;
+    padding: 2rem 2rem;
     color: white;
     font-family: 'Poppins', sans-serif;
   `,

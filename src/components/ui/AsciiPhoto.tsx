@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { css } from '@emotion/css';
 
 // Character ramp — sparse to dense
@@ -35,17 +35,16 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
       const charH = 10;
       const rows = Math.floor(cols * ratio * (charW / charH));
 
-      // Sample canvas — downscale image to grid
       sampler.width = cols;
       sampler.height = rows;
-      const sCtx = sampler.getContext('2d')!;
+      const sCtx = sampler.getContext('2d');
+      if (!sCtx) return;
       sCtx.filter = 'saturate(0) contrast(1.6) brightness(1.15)';
       sCtx.drawImage(img, 0, 0, cols, rows);
 
       const imageData = sCtx.getImageData(0, 0, cols, rows);
       const { data } = imageData;
 
-      // Normalize brightness
       let minB = 1, maxB = 0;
       for (let i = 0; i < data.length; i += 4) {
         const b = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
@@ -54,11 +53,11 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
       }
       const range = maxB - minB || 1;
 
-      // Render canvas — draw each character with individual brightness
       const renderCanvas = document.createElement('canvas');
       renderCanvas.width = cols * charW;
       renderCanvas.height = rows * charH;
-      const rCtx = renderCanvas.getContext('2d')!;
+      const rCtx = renderCanvas.getContext('2d');
+      if (!rCtx) return;
 
       rCtx.fillStyle = '#000';
       rCtx.fillRect(0, 0, renderCanvas.width, renderCanvas.height);
@@ -77,10 +76,8 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
           brightness = (brightness - minB) / range;
           brightness = Math.pow(brightness, 0.6);
 
-          // Skip very dark pixels — leave as black
           if (brightness < 0.08) continue;
 
-          // Pick character based on brightness
           const charIdx = Math.min(
             Math.floor(brightness * (ASCII_CHARS.length - 1)),
             ASCII_CHARS.length - 1
@@ -88,7 +85,6 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
           const ch = ASCII_CHARS[charIdx];
           if (ch === ' ') continue;
 
-          // Green with variable brightness
           const green = Math.floor(40 + brightness * 160);
           const red = Math.floor(brightness * 20);
           rCtx.fillStyle = `rgb(${red}, ${green}, ${Math.floor(brightness * 40)})`;
@@ -100,12 +96,17 @@ const AsciiPhoto: React.FC<AsciiPhotoProps> = ({
     };
   }, [src, cols]);
 
+  const handleEnter = useCallback(() => setIsHovered(true), []);
+  const handleLeave = useCallback(() => setIsHovered(false), []);
+
   return (
     <div
       className={styles.container}
-      style={{ width }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      style={{ width, maxWidth: '100%' }}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      onTouchStart={handleEnter}
+      onTouchEnd={handleLeave}
     >
       <canvas ref={samplerRef} style={{ display: 'none' }} />
 
