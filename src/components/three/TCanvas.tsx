@@ -7,8 +7,6 @@ import {
   jpFragmentShader,
   jpVertexShader,
 } from "../../modules/glsl/shader";
-import { Background } from "./Background";
-import { Lense } from "./Lense";
 import { TextPlane } from "./TextPlane";
 import Header from "../ui/Header";
 import { css } from "@emotion/css";
@@ -61,11 +59,10 @@ export const TCanvas: VFC = () => {
             <Canvas
               camera={OrthographicCamera}
               dpr={window.devicePixelRatio}
-              style={{ width: "100vw", height: "100vh" }}
+              gl={{ alpha: true }}
+              style={{ width: "100vw", height: "100vh", background: "transparent" }}
             >
               <Suspense fallback={null}>
-                <Background />
-                <Lense />
                 <TextPlane
                   text={[
                     "Hey, I build stunning Shopify stores",

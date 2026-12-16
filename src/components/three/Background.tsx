@@ -3,8 +3,11 @@ import * as THREE from 'three';
 import { Plane } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { cnoise21 } from '../../modules/glsl/noise';
+import { useGlobalMouse } from '../../hooks/useGlobalMouse';
 
 export const Background: VFC = () => {
+	const globalMouse = useGlobalMouse();
+
 	const shader: THREE.Shader = {
 		uniforms: {
 			u_time: { value: 0 },
@@ -15,9 +18,10 @@ export const Background: VFC = () => {
 	}
 
 	const target = new THREE.Vector2()
-	useFrame(({ mouse }) => {
+	useFrame(() => {
 		shader.uniforms.u_time.value += 0.005
-		target.set((mouse.x + 1) * 0.5, (mouse.y + 1) * 0.5)
+		const m = globalMouse.current
+		target.set((m.x + 1) * 0.5, (m.y + 1) * 0.5)
 		shader.uniforms.u_mouse.value.lerp(target, 0.2)
 	})
 
@@ -66,7 +70,7 @@ void main() {
   float ml = pow(length(u_mouse), 2.5) * 0.15;
   float n1 = smoothstep(0.0, 0.0 + 0.2, n);
   vec3 color = mix(black, color1, n1);
-  
+
   float n2 = smoothstep(0.1 + ml, 0.1 + ml + 0.2, n);
   color = mix(color, color2, n2);
 

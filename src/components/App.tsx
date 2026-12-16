@@ -4,6 +4,7 @@ import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { TCanvas } from './three/TCanvas';
 import { Background } from './three/Background';
+import { Lense } from './three/Lense';
 import { AboutMe } from './ui/AboutMe';
 import IntroOverlay from './IntroOverlay';
 
@@ -17,6 +18,7 @@ export const App: VFC = () => {
         <Canvas camera={camera} dpr={window.devicePixelRatio}>
           <Suspense fallback={null}>
             <Background />
+            <Lense />
           </Suspense>
         </Canvas>
       </div>
