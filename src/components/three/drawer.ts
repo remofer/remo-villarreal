@@ -5,8 +5,8 @@ export class Drawer {
   public aspect: number;
 
   private _ctx: CanvasRenderingContext2D;
-  private _margin: number;
   private readonly _fontSize = 35;
+  private readonly _lineHeight = 55;
 
   constructor(private _texts: string[]) {
     const dpr = window.devicePixelRatio || 1;
@@ -21,12 +21,6 @@ export class Drawer {
     this._ctx = canvas.getContext('2d')!;
     this._ctx.scale(dpr, dpr);
 
-    // Calculate margin so text aligns with a 1000px centered container + 2rem padding
-    const vw = window.innerWidth;
-    const containerPadding = 32; // 2rem
-    const contentLeft = Math.max(containerPadding, (vw - 1000) / 2 + containerPadding);
-    this._margin = (contentLeft / vw) * 1024;
-
     this.aspect = canvas.width / canvas.height;
 
     this.texture = new THREE.CanvasTexture(canvas);
@@ -37,21 +31,26 @@ export class Drawer {
   }
 
   draw = () => {
-	const ctx = this._ctx;
-	const { width, height } = ctx.canvas;
-	const margin = this._margin;
-	const fontSize = this._fontSize;
+    const ctx = this._ctx;
+    const { width, height } = ctx.canvas;
+    const dpr = window.devicePixelRatio || 1;
+    const logicalW = width / dpr;
+    const logicalH = height / dpr;
+    const fontSize = this._fontSize;
+    const lineHeight = this._lineHeight;
 
-	ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
 
-	ctx.textAlign = 'left';
-	ctx.textBaseline = 'top';
-	ctx.font = `bold ${fontSize}px 'Poppins'`;
-	ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `bold ${fontSize}px 'Poppins'`;
+    ctx.fillStyle = '#ffffff';
 
-	this._texts.forEach((line, i) => {
-  	ctx.fillText(line, margin, margin + i * (fontSize + 20));
-	});
+    const totalHeight = this._texts.length * lineHeight;
+    const startY = (logicalH - totalHeight) / 2 + lineHeight / 2;
+
+    this._texts.forEach((line, i) => {
+      ctx.fillText(line, logicalW / 2, startY + i * lineHeight);
+    });
   };
-
 }

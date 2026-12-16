@@ -47,9 +47,14 @@ export const TextPlane: VFC<TextPlaneProps> = props => {
 		shader.uniforms.u_enable.value = false
 	}
 
+	// Fill the orthographic camera view (which goes from -1 to 1 = 2 units)
+	// Scale X by 1/aspect to correct for viewport aspect ratio
+	const planeW = 2;
+	const planeH = planeW / drawer.aspect;
+
 	return (
 		<Plane
-			args={[2.6, 2.6 / drawer.aspect]}
+			args={[planeW, planeH]}
 			scale={[1 / aspect, 1, 1]}
 			onPointerMove={handlePointerMove}
 			onPointerEnter={handlePointerEnter}
